@@ -2,34 +2,81 @@
 <html>
 <head>
     <title>KPJ Appointment Booking</title>
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-    <h1>KPJ Appointment Booking System</h1>
-    <p>Welcome to our sample appointment booking website.</p>
+    <div class="container">
 
-    <form>
-        <label>Patient Name:</label>
-        <input type="text" placeholder="Enter your name">
+        <h1>KPJ Appointment Booking System</h1>
 
-        <br><br>
+        <p>Welcome to KPJ Hospital Appointment Booking</p>
 
-        <label>Appointment Date:</label>
-        <input type="date">
+        <form id="appointmentForm">
 
-        <br><br>
+            <label>Patient Name:</label>
+            <input type="text" id="name"
+                placeholder="Enter your name" required>
 
-        <label>Select Doctor:</label>
-        <select>
-            <option>Dr. Ahmad</option>
-            <option>Dr. Kumar</option>
-            <option>Dr. Sarah</option>
-        </select>
+            <label>Email Address:</label>
+            <input type="email" id="email"
+                placeholder="Enter your email" required>
 
-        <br><br>
+            <label>Phone Number:</label>
+            <input type="tel" id="phone"
+                placeholder="Enter your phone number" required>
 
-        <button type="button">Book Appointment</button>
-    </form>
+            <label>Appointment Date:</label>
+            <input type="date" id="date" required>
+
+            <label>Select Doctor:</label>
+            <select id="doctor" required>
+                <option value="">Choose a doctor</option>
+                <option>Dr. Ahmad</option>
+                <option>Dr. Kumar</option>
+                <option>Dr. Sarah</option>
+            </select>
+
+            <label>Appointment Time:</label>
+            <select id="time" required>
+                <option value="">Choose a time</option>
+                <option>9:00 AM</option>
+                <option>10:00 AM</option>
+                <option>11:00 AM</option>
+                <option>2:00 PM</option>
+                <option>3:00 PM</option>
+            </select>
+
+            <button type="submit">Book Appointment</button>
+
+        </form>
+
+        <div id="message"></div>
+
+    </div>
+
+    <script>
+        document.getElementById("appointmentForm")
+        .addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const name = document.getElementById("name").value;
+            const doctor = document.getElementById("doctor").value;
+            const date = document.getElementById("date").value;
+            const time = document.getElementById("time").value;
+
+            document.getElementById("message").innerHTML =
+                "Appointment successfully submitted!<br>" +
+                "Patient: " + name + "<br>" +
+                "Doctor: " + doctor + "<br>" +
+                "Date: " + date + "<br>" +
+                "Time: " + time;
+
+            document.getElementById("appointmentForm").reset();
+        });
+    </script>
 
 </body>
 </html>
